@@ -4,10 +4,10 @@ Este é o meu primeiro pipeline de dados no Databricks. Peguei o dataset públic
 
 Em cima disso, fiz uma pergunta de negócio: atraso na entrega derruba a nota do cliente?
 
-![Página 1 do relatório](imagens/pagina1.png)
-![Página 2 do relatório](imagens/pagina2.png)
+![Página 1 do relatório](Imagens/pagina1.png)
+![Página 2 do relatório](Imagens/pagina2.png)
 
-Relatório completo em PDF: [relatorio/relatorio_olist.pdf](relatorio/relatorio_olist.pdf)
+Relatório completo em PDF: [Relatorio_olist.pdf](Relatorio/Relatorio_olist.pdf)
 
 ## A pergunta
 
@@ -56,31 +56,31 @@ O job roda o 01 primeiro. O 02 e o 03 só começam depois que ele termina.
 
 Os CSVs brutos, guardados no Volume:
 
-![Volume raw](imagens/01_volume_raw.png)
+![Volume raw](Imagens/01_volume_raw.png.png)
 
 As tabelas criadas: 9 da ingestão e 4 da camada de gestão:
 
-![Catalog](imagens/02_catalog_tabelas.png)
+![Catalog](Imagens/02_catalog_tabelas.png)
 
 O notebook de ingestão e a contagem de linhas de cada tabela:
 
-![Notebook de ingestão](imagens/03_notebook_ingestao.png)
+![Notebook de ingestão](Imagens/03_notebook_ingestao.png)
 
 O job, com as tarefas encadeadas:
 
-![Job](imagens/04_job_tarefas.png)
+![Job](Imagens/04_job_tarefas.png)
 
 As execuções automáticas, disparadas pelo agendamento:
 
-![Execuções](imagens/05_job_execucoes.png)
+![Execuções](Imagens/05_job_execucoes.png)
 
 A coluna `data_carga` mostrando a última atualização, em UTC e no horário de Brasília:
 
-![data_carga](imagens/06_data_carga.png)
+![data_carga](Imagens/06_data_carga.png)
 
 A nota média de pedidos no prazo e atrasados:
 
-![Nota média](imagens/07_analise_nota.png)
+![Nota média](Imagens/07_analise_nota.png)
 
 ## Cuidados ao ler os números
 
@@ -122,9 +122,9 @@ olist-databricks-pipeline/
 │   ├── 02_estados_por_taxa.sql
 │   ├── 03_estados_por_volume.sql
 │   └── 04_data_carga.sql
-├── relatorio/
-│   └── relatorio_olist.pdf
-└── imagens/
+├── Relatorio/
+│   └── Relatorio_olist.pdf
+└── Imagens/
 ```
 
 Os notebooks foram exportados do Databricks e podem ser importados de volta pelo menu Workspace > Import. As consultas da pasta `queries/` são as exploratórias, que geraram os achados acima.
