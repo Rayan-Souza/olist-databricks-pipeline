@@ -2,7 +2,7 @@
 
 Este é o meu primeiro pipeline de dados no Databricks. Peguei o dataset público da Olist (e-commerce brasileiro) e montei um fluxo que carrega os arquivos, prepara as tabelas, atualiza tudo sozinho todo dia às 20h e alimenta um relatório no Power BI.
 
-Em cima disso, fiz uma pergunta de negócio: atraso na entrega derruba a nota do cliente?
+Em cima disso tudo, uma pergunta de negócio: Atraso na entrega derruba a nota do cliente?
 
 ![Página 1 do relatório](Imagens/pagina1.png)
 ![Página 2 do relatório](Imagens/pagina2.png)
@@ -15,16 +15,16 @@ Pedidos entregues depois da data prometida recebem notas piores? E onde esses at
 
 ## O que os dados mostram
 
-A diferença de nota é grande: pedidos atrasados têm média de 2,57, contra 4,29 nos entregues no prazo. Os atrasos são só 8% das entregas (7.661 de 95.824), mas são eles que puxam a satisfação para baixo.
+A diferença de nota é grande: pedidos atrasados têm média de 2,27, contra 4,29 nos entregues no prazo. Os atrasos são só 7% das entregas (6.534 de 96.470), mas os clientes afetados avaliam muito pior.
 
 Por estado, o quadro tem duas leituras:
 
-- Maior taxa de atrasos: MA (19,7%), CE (15,3%), BA (14,0%), RJ (13,5%) e PA (12,4%).
-- Maior volume de atrasos: SP (2.387), RJ (1.664), MG (637), BA (457) e RS (382).
+- Maior taxa de atrasos: MA (17,4%), CE (13,8%), BA (12,2%), RJ (12,1%) e PA (11,2%).
+- Maior volume de atrasos: SP (1.820), RJ (1.495), MG (519), BA (396) e RS (325).
 
-O RJ e a BA aparecem nas duas listas. Só o Rio responde por cerca de 22% de todos os pedidos atrasados, e por isso é por onde eu começaria: priorizar RJ e BA e checar se o prazo prometido nesses estados é realista.
+O RJ e a BA aparecem nas duas listas. Só o Rio responde por cerca de 23% de todos os pedidos atrasados, e por isso é por onde eu começaria: priorizar RJ e BA e checar se o prazo prometido nesses estados é realista.
 
-Nas vendas, o pico foi em novembro de 2017 (7.451 pedidos e R$ 1,01 milhão). O pior mês de entregas no prazo foi março de 2018, com 78,6%.
+Nas vendas, o pico foi em novembro de 2017 (7.451 pedidos e R$ 1,01 milhão). O pior mês de entregas no prazo foi março de 2018, com 81%.
 
 ## Como funciona
 
