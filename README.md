@@ -80,7 +80,7 @@ A coluna `data_carga` mostrando a última atualização, em UTC e no horário de
 
 A nota média de pedidos no prazo e atrasados:
 
-![Nota média](Imagens/07_analise_nota.png)
+![Nota média](Imagens/07_analise_nota_v2.png)
 
 ## Cuidados ao ler os números
 
