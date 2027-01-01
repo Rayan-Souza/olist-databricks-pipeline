@@ -7,13 +7,13 @@
 
 # MAGIC %sql
 # MAGIC -- Pedidos entregues no prazo e atrasados, por estado do cliente
-# MAGIC -- Atrasado = entregue depois da data estimada informada ao cliente
+# MAGIC -- Atrasado = entregue depois da data estimada informada ao cliente (compara só a data, sem a hora)
 # MAGIC CREATE OR REPLACE TABLE workspace.olist.gestao_entregas_estado AS
 # MAGIC SELECT
 # MAGIC     c.customer_state AS estado,
 # MAGIC     COUNT(*) AS pedidos,
-# MAGIC     SUM(CASE WHEN o.order_delivered_customer_date <= o.order_estimated_delivery_date THEN 1 ELSE 0 END) AS pedidos_no_prazo,
-# MAGIC     SUM(CASE WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date THEN 1 ELSE 0 END) AS pedidos_atrasados,
+# MAGIC     SUM(CASE WHEN CAST(o.order_delivered_customer_date AS DATE) <= CAST(o.order_estimated_delivery_date AS DATE) THEN 1 ELSE 0 END) AS pedidos_no_prazo,
+# MAGIC     SUM(CASE WHEN CAST(o.order_delivered_customer_date AS DATE) > CAST(o.order_estimated_delivery_date AS DATE) THEN 1 ELSE 0 END) AS pedidos_atrasados,
 # MAGIC     current_timestamp() AS data_carga
 # MAGIC FROM workspace.olist.orders o
 # MAGIC JOIN workspace.olist.customers c ON o.customer_id = c.customer_id
@@ -27,7 +27,7 @@
 # MAGIC -- Nota média das avaliações: pedidos entregues no prazo vs atrasados
 # MAGIC CREATE OR REPLACE TABLE workspace.olist.gestao_nota_entrega AS
 # MAGIC SELECT
-# MAGIC     CASE WHEN o.order_delivered_customer_date <= o.order_estimated_delivery_date
+# MAGIC     CASE WHEN CAST(o.order_delivered_customer_date AS DATE) <= CAST(o.order_estimated_delivery_date AS DATE)
 # MAGIC     THEN 'no prazo' ELSE 'Atrasado' END AS situacao,
 # MAGIC     COUNT(DISTINCT o.order_id) AS pedidos,
 # MAGIC     ROUND(AVG(r.review_score), 2) AS nota_media,

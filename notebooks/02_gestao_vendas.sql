@@ -14,10 +14,10 @@ WITH vendas AS (
   GROUP BY DATE_TRUNC('month', o.order_purchase_timestamp)
 ),
 entregas AS (
-  -- % de pedidos entregues até a data estimada, por mês de compra
+  -- % de pedidos entregues até a data estimada (compara só a data, sem a hora), por mês de compra
   SELECT
     DATE_TRUNC('month', order_purchase_timestamp) AS mes,
-    ROUND(100 * SUM(CASE WHEN order_delivered_customer_date <= order_estimated_delivery_date THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_no_prazo
+    ROUND(100 * SUM(CASE WHEN CAST(order_delivered_customer_date AS DATE) <= CAST(order_estimated_delivery_date AS DATE) THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_no_prazo
   FROM workspace.olist.orders
   WHERE order_status = 'delivered'
     AND order_delivered_customer_date IS NOT NULL
