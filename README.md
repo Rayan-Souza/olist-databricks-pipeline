@@ -4,10 +4,6 @@ Este é o meu primeiro pipeline de dados no Databricks. Peguei o dataset públic
 
 Em cima disso tudo, uma pergunta de negócio: Atraso na entrega derruba a nota do cliente?
 
-![Página 1 do relatório](Imagens/pagina1.png)
-![Página 2 do relatório](Imagens/pagina2.png)
-
-Relatório completo em PDF: [Relatorio_olist.pdf](Relatorio/Relatorio_olist.pdf)
 
 ## A pergunta
 
